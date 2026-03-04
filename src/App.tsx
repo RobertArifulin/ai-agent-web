@@ -45,6 +45,8 @@ const App = () => {
     }
   ];
 
+  const docUrl = "https://docs.google.com/document/d/1fyE7kvaLyP_ci9tRkxZ45CCjemyo0m1-LoZmO0Xvu_w/edit?usp=sharing";
+
   return (
     <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans text-slate-900">
       <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
@@ -56,13 +58,25 @@ const App = () => {
               <h1 className="text-3xl font-bold tracking-tight">ИИ-агент мониторинга УС</h1>
               <p className="text-slate-400 mt-2 text-lg">Архитектура и бизнес-логика системы управления инцидентами</p>
             </div>
-            <div className="flex gap-3">
-              {stats.map((stat, i) => (
-                <div key={i} className="bg-white/10 px-4 py-2 rounded-xl backdrop-blur-sm border border-white/10">
-                  <div className="text-xs text-slate-400 uppercase font-semibold">{stat.label}</div>
-                  <div className="text-xl font-bold text-blue-400">{stat.value}</div>
-                </div>
-              ))}
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+              <a
+                href={docUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold shadow-lg transition-all"
+              >
+                Подробное описание
+                <ArrowRight className="w-4 h-4 text-white" />
+              </a>
+
+              <div className="flex gap-3">
+                {stats.map((stat, i) => (
+                  <div key={i} className="bg-white/10 px-4 py-2 rounded-xl backdrop-blur-sm border border-white/10">
+                    <div className="text-xs text-slate-400 uppercase font-semibold">{stat.label}</div>
+                    <div className="text-xl font-bold text-blue-400">{stat.value}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
